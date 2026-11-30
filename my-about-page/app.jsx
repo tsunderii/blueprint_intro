@@ -1,69 +1,77 @@
 import { useEffect, useState } from "react";
 import "./app.css";
-import { IntroHero } from "./IntroHero.jsx";
+import { DoneorySticker, IntroHero } from "./IntroHero.jsx";
 import { RecentlyPlayed } from "./RecentlyPlayed.jsx";
 import { supabase } from "./src/supabase.js";
 
-const zenFocusProject = {
-  title: "ZenFocus",
-  url: "https://zenfocusv4.netlify.app/",
-  description:
-    "a pomodoro timer for people who don't really like pomodoro timers. built through tech4good as an experiment in making productivity tools respond more flexibly to how people actually study.",
-  tags: ["Tech4Good", "Productivity"],
-};
+const fallbackProjects = [
+  {
+    title: "matcha rag guide",
+    url: "https://github.com/tsunderii/matcha-ordering-rag-guide",
+    description:
+      "matcha menus are intimidating. i turned menus + other matcha resources into a small rag system where beginners can ask what they should actually order.",
+    tags: ["rag", "python", "llms"],
+  },
+  {
+    title: "zenfocus",
+    url: "https://zenfocusv4.netlify.app/",
+    description:
+      "a pomodoro timer for people who don't really like pomodoro timers. built through tech4good as an experiment in making productivity tools respond more flexibly to how people actually study.",
+    tags: ["hci", "tech4good", "product design"],
+  },
+  {
+    title: "mediator",
+    url: "https://github.com/tsunderii/mediator-jc",
+    description:
+      "an ai slack teammate that uncovers conflicting expectations and helps people work through them without making decisions on their behalf.",
+    tags: ["multi-agent ai", "fastapi", "slack"],
+  },
+  {
+    title: "contract review",
+    url: "https://github.com/Break-Through-Tech/Accenture-1F-contract-review-challenge",
+    description:
+      "an applied ai project with accenture exploring how clause detection and risk scoring can help people identify what actually needs their attention.",
+    tags: ["applied ai", "data science", "accenture"],
+  },
+  {
+    title: "census income classification",
+    url: "https://github.com/tsunderii/census-income-classification",
+    description:
+      "an exploration of what demographic and employment data can (and can't) tell us about income. i compared traditional machine learning models with a neural network while examining the limitations of predicting smt so inherently human.",
+    tags: ["python", "scikit-learn", "keras"],
+  },
+];
 
 function App() {
   const creativity = [
     {
-      title: "baskin day media team '25",
+      title: "baskin day media team '25–26",
       url: "https://drive.google.com/drive/folders/1UdIr8QdMYz7Fr93AX_N0_bXuKAr-nPYp?usp=drive_link",
-      description: "a small archive of things i've made for baskin day ’25–26, including the official icon, sticker designs, social posts, and recap videos.",
+      description: "a little archive of things i've made for ucsc's engineering community, from the official baskin day icon and stickers to social posts and recap videos.",
     },
     {
       title: "big appletunities",
       url: "https://www.instagram.com/bigappletunities/reels/",
-      description: "my first real excuse to learn video editing. i made 40+ short-form videos ranging from dancing apples to painfully relatable school reels.",
+      description: "my first real excuse to learn video editing. 40+ short-form videos later, i've made everything from dancing apples to painfully relatable school reels.",
     },
   ];
 
   const community = [
     {
-      title: "tech4good · genai skillbuilding lead",
-      description: "i help run a 10-week generative ai program for cohorts of ~15 students, covering everything from prompting and rag to prototyping and evaluation. lately, i've also been helping rethink the curriculum to make it more project-based, collaborative, and actually fun to learn from.",
+      title: "tech4good · explorables competition",
+      description: "what if reading a research paper felt more like playing with an idea? i'm helping run a competition at tech4good where students reimagine academic papers as interactive learning experiences.",
     },
     {
       title: "chatgpt student lab",
-      description: "worked with students across the u.s. + canada to test ideas, experiment with new chatgpt experiences, and share what students actually want from ai tools. i also hosted a campus event at ucsc and brought student feedback back to the openai team.",
+      description: "a chance to explore what ai could look like for students, with students. i collaborated with peers across the u.s. + canada, tested new experiences, hosted a campus event, and brought student perspectives back to the openai team.",
     },
     {
-      title: "capcut student ambassador",
-      description: "my excuse to talk to strangers on campus. helped with student outreach, tabling, and showing people different ways they could use the product.",
+      title: "capcut · student ambassador",
+      description: "my excuse to talk to strangers on campus. connecting with student creators, organizing outreach, and helping people discover new ways to bring their ideas to life through video.",
     },
   ];
 
-  const [projects, setProjects] = useState([
-    {
-      title: "Mediator",
-      url: "https://github.com/tsunderii/mediator-jc",
-      description:
-        "An AI Slack teammate that surfaces disagreements and helps teams align on deadlines and responsibilities.",
-      tags: ["AI", "FastAPI", "Slack"],
-    },
-    {
-      title: "TakeMeter",
-      url: "https://github.com/tsunderii/takemeter",
-      description:
-        "An NLP project exploring how AI can classify different types of online discussions.",
-      tags: ["Python", "Machine Learning", "NLP"],
-    },
-    {
-      title: "Census Income Classification",
-      url: "https://github.com/tsunderii/census-income-classification",
-      description:
-        "A machine learning capstone comparing a traditional classifier with a neural network to predict income brackets from U.S. Census data.",
-      tags: ["Python", "scikit-learn", "Keras"],
-    },
-  ]);
+  const [projects, setProjects] = useState(fallbackProjects);
 
   useEffect(() => {
     if (!supabase) return;
@@ -93,8 +101,8 @@ function App() {
 
   return (
     <div className="app">
-      <nav className="navbar">
-        <a href="#about" className="logo">about me</a>
+      <nav className="navbar" aria-label="Main navigation">
+        <a href="#about" className="logo"><span aria-hidden="true">✧</span>about me</a>
 
         <div className="nav-links">
           <a href="#about">about</a>
@@ -111,35 +119,38 @@ function App() {
             <h2>a little about me</h2>
 
             <p>
-              a lot of my projects and endeavors begin with me trying something
-              I know almost nothing about and figuring it out as I go...
+              a collection of my interests &amp; experiences. i enjoy working on things
+              that challenge how i think, introduce me to interesting people, and
+              leave me with something new to take into whatever i do next.
             </p>
             <p>
-              i like to lifemaxx! when im not stuck at the library, i like going
-              to concerts, cooking, creating, playing badminton, &amp; talking to strangers
+              i like to lifemaxx! when im not stuck at the library or cafe, i go to
+              concerts, cook, video edit, play badminton, read manga, &amp; grind gatcha games
             </p>
           </section>
 
           <section className="section" aria-labelledby="current-work-title">
-            <h2 id="current-work-title">currently i'm…</h2>
+            <h2 id="current-work-title">currently, i'm…</h2>
             <ul className="current-work">
-              <li>building interactive web experiences to make research more accessible @ design4good</li>
-              <li>leading product design + prototyping for nonprofit projects @ ucsc tech4good</li>
-              <li>experimenting with ml pipelines, data analysis, risk assessment and model evaluation @ break through tech - accenture</li>
+              <li>making academic research more accessible through interactive web experiences @ ucsc tech4good</li>
+              <li>leading product design &amp; development for nonprofits @ develop for good</li>
+              <li>exploring applied ml, risk assessment &amp; model evaluation @ break through tech × accenture</li>
+              <li>building software for social impact @ ucsc blueprint</li>
             </ul>
-            <p className="current-work-more">&amp; more</p>
+            <p className="current-work-more">&amp; a handful of side quests.</p>
           </section>
         </div>
 
         <section className="section" id="projects">
           <header className="work-intro">
-            <p className="work-intro-title"><mark>here's some of my highlighted work!</mark></p>
+            <DoneorySticker className="doneory-sticker-projects" />
+            <p className="work-intro-title"><mark>some highlights:</mark></p>
             <p>it tends to fall somewhere between creativity, coding, &amp; community ↓</p>
           </header>
           <h2>code</h2>
 
           <div className="project-grid">
-            {[...projects, zenFocusProject].map((project) => (
+            {projects.map((project) => (
               <article className="project-card" key={project.url}>
                 <h3>
                   <a href={project.url}>
@@ -162,7 +173,7 @@ function App() {
 
         <div className="profile-grid work-highlights">
           <section className="section creativity" aria-labelledby="creativity-title">
-            <h2 id="creativity-title">creativity</h2>
+            <h2 id="creativity-title"><em>creativity</em></h2>
             <div className="portfolio-entries">
               {creativity.map((entry) => (
                 <article key={entry.title}>
@@ -178,7 +189,7 @@ function App() {
           </section>
 
           <section className="section community" aria-labelledby="community-title">
-            <h2 id="community-title">community</h2>
+            <h2 id="community-title"><em>community</em></h2>
             <div className="portfolio-entries">
               {community.map((entry) => (
                 <article key={entry.title}>
@@ -193,6 +204,7 @@ function App() {
         {import.meta.env.VITE_STATIC_HOST !== "true" && <RecentlyPlayed />}
 
         <section className="section contact" id="contact">
+          <DoneorySticker className="doneory-sticker-contact" />
           <div>
             <h2>let's connect!</h2>
 
